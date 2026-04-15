@@ -4,6 +4,25 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 
 const HeroSection = () => {
+  const pillars = [
+    {
+      title: 'Full-Stack Precision',
+      description: 'Clean, efficient code tailored to your specific business logic.',
+    },
+    {
+      title: 'High-Velocity Performance',
+      description: 'Ultra-fast loading speeds and optimized Core Web Vitals to keep users engaged.',
+    },
+    {
+      title: 'Scalable Architecture',
+      description: 'Future-proof development that grows seamlessly as your traffic and complexity increase.',
+    },
+    {
+      title: 'Responsive Excellence',
+      description: 'Flawless functionality across every device, from mobile to ultra-wide displays.',
+    },
+  ];
+
   const scrollToContact = () => {
     const element = document.getElementById('contact');
     if (element) {
@@ -23,7 +42,7 @@ const HeroSection = () => {
       id="home" 
       className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20"
       role="banner"
-      aria-label="Hero Section - Spark Nexora Digital Marketing Agency"
+      aria-label="Hero Section - Spark Nexora Concept to Code"
     >
       {/* Animated Background */}
       <motion.div 
@@ -225,98 +244,110 @@ const HeroSection = () => {
         />
       </div>
 
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="container mx-auto px-4 relative z-10 py-10">
         <div className="max-w-6xl mx-auto text-center">
           {/* Main Content */}
           <motion.div
-            className="space-y-8"
+            className="space-y-7"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: [0.25, 0.46, 0.45, 0.94] }}
           >
-            {/* Company Name */}
-            <motion.h1
-              className="text-4xl md:text-5xl lg:text-6xl font-bold text-white text-center mb-6"
+            <motion.p
+              className="text-xs md:text-sm uppercase tracking-[0.22em] text-primary-100 font-semibold"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-              itemProp="name"
             >
-              Spark Nexora
-            </motion.h1>
+              Spark Nexora - Concept to Code
+            </motion.p>
 
-            {/* Tagline */}
-            <motion.h2 
-              className="text-2xl md:text-3xl lg:text-4xl font-semibold text-white text-center leading-tight mb-8"
+            <motion.h1
+              className="text-3xl md:text-4xl lg:text-5xl font-bold text-white text-center leading-tight max-w-4xl mx-auto"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
+              itemProp="name"
             >
-              Where Ideas <span className="font-bold">Spark</span> & Brands <span className="font-bold">Soar</span>
-            </motion.h2>
-            
-            {/* Descriptive Paragraph */}
+              Ideas are just the beginning; <span className="text-primary-200">results are what matter.</span>
+            </motion.h1>
+
             <motion.p 
-              className="text-lg md:text-xl text-white max-w-4xl mx-auto leading-relaxed text-center mb-8"
+              className="text-base md:text-lg text-white/90 max-w-4xl mx-auto leading-relaxed text-center"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
               itemProp="description"
             >
-              At Spark Nexora, we transform businesses into digital powerhouses. Whether you&apos;re a startup finding your voice or an established brand aiming for growth, we craft strategies that ignite engagement, boost visibility, and drive real results.
+              Concept to Code. We bridge the gap between &quot;having a site&quot; and dominating your industry through high-performance engineering. We specialize in transforming ambitious businesses into digital powerhouses through bespoke, scalable web development.
             </motion.p>
 
-            {/* Motto with Star */}
             <motion.div 
-              className="flex items-center justify-center mb-8"
+              className="flex items-center justify-center"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
             >
-             <motion.svg 
-                className="w-5 h-5 text-[#FFD049] mr-2" 
-                fill="currentColor" 
-                viewBox="0 0 20 20"
-                animate={{ rotate: [0, 360] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-              >
-                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-              </motion.svg>
-              <span className="text-lg font-medium text-white">Let&apos;s build your online presence into something extraordinary</span>
-                    <motion.svg 
-                className="w-5 h-5 text-[#FFD049] ml-2" 
-                fill="currentColor" 
-                viewBox="0 0 20 20"
-                animate={{ rotate: [0, 360] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-              >
-                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-              </motion.svg>
+              <p className="text-sm md:text-base text-primary-100 font-semibold">
+                Don&apos;t Just Launch. Engineer Your Success.
+              </p>
             </motion.div>
 
-
-            {/* CTA Button */}
             <motion.div 
-              className="flex justify-center items-center mt-8"
+              className="flex flex-col sm:flex-row justify-center items-center gap-4 mt-8"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 1, ease: [0.25, 0.46, 0.45, 0.94] }}
             >
-                         <motion.button
-             onClick={scrollToContact}
-             className="bg-gradient-to-r from-primary-400 to-primary-500 hover:from-primary-500 hover:to-primary-600 text-white font-bold py-4 px-8 rounded-lg text-md transition-all duration-300 transform hover:scale-105 shadow-2xl hover:shadow-primary-500/25"
-             initial={{ opacity: 0, y: 20 }}
-             animate={{ opacity: 1, y: 0 }}
-             transition={{ duration: 1, delay: 1.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-             whileHover={{ 
-               scale: 1.05,
-               boxShadow: "0 20px 40px rgba(0, 80, 115, 0.3)"
-             }}
-             whileTap={{ scale: 0.95 }}
-             aria-label="Get Started Today - Contact Spark Nexora"
-           >
-             Get Started Today
-           </motion.button>
+              <motion.button
+                onClick={scrollToContact}
+                className="bg-gradient-to-r from-sky-500 to-orange-500 hover:from-sky-400 hover:to-orange-400 text-white font-bold py-3.5 px-7 rounded-xl text-sm md:text-base transition-all duration-300 transform hover:scale-105 shadow-2xl hover:shadow-sky-500/30"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1, delay: 1.3, ease: [0.25, 0.46, 0.45, 0.94] }}
+                whileHover={{ 
+                  scale: 1.05,
+                  boxShadow: "0 20px 40px rgba(0, 80, 115, 0.3)"
+                }}
+                whileTap={{ scale: 0.95 }}
+                aria-label="Start your project with Spark Nexora"
+              >
+                Start Your Project
+              </motion.button>
+
+              <motion.button
+                onClick={scrollToServices}
+                className="border border-white/35 hover:border-sky-300 text-white font-bold py-3.5 px-7 rounded-xl text-sm md:text-base transition-all duration-300 transform hover:scale-105 bg-slate-900/40 hover:bg-slate-900/60 backdrop-blur-sm"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1, delay: 1.45, ease: [0.25, 0.46, 0.45, 0.94] }}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                aria-label="Explore Spark Nexora tech stack and services"
+              >
+                Explore Our Tech Stack
+              </motion.button>
+            </motion.div>
+
+            <motion.div
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5 mt-10 text-left"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 1.55, ease: [0.25, 0.46, 0.45, 0.94] }}
+            >
+              {pillars.map((pillar, index) => (
+                <motion.div
+                  key={pillar.title}
+                  className="p-5 rounded-2xl border border-white/15 bg-slate-900/55 backdrop-blur-md"
+                  whileHover={{ y: -6, scale: 1.02 }}
+                >
+                  <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500/30 to-orange-500/30 border border-sky-300/20 flex items-center justify-center text-sky-200 text-xs font-bold mb-3">
+                    {`0${index + 1}`}
+                  </div>
+                  <h3 className="text-white font-semibold text-base mb-2">{pillar.title}</h3>
+                  <p className="text-white/80 text-sm leading-relaxed">{pillar.description}</p>
+                </motion.div>
+              ))}
             </motion.div>
           </motion.div>
         </div>

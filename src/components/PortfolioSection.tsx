@@ -59,11 +59,11 @@ const PortfolioSection = () => {
   };
 
   return (
-    <section id="portfolio" className="px-1 lg:px-16 py-24 bg-gradient-to-br from-gray-50 to-white relative overflow-hidden">
+    <section id="portfolio" className="px-1 lg:px-16 py-24 bg-gradient-to-br from-slate-900 to-slate-950 relative overflow-hidden">
       {/* Background Elements */}
       <div className="absolute inset-0">
         <motion.div 
-          className="absolute top-20 right-10 w-64 h-64 bg-primary-50 rounded-full opacity-20"
+          className="absolute top-20 right-10 w-64 h-64 bg-sky-500/20 rounded-full opacity-20"
           animate={{ 
             scale: [1, 1.2, 1],
             opacity: [0.2, 0.3, 0.2]
@@ -71,7 +71,7 @@ const PortfolioSection = () => {
           transition={{ duration: 15, repeat: Infinity, ease: [0.4, 0, 0.6, 1], repeatType: "reverse" }}
         />
         <motion.div 
-          className="absolute bottom-20 left-10 w-48 h-48 bg-secondary-50 rounded-full opacity-15"
+          className="absolute bottom-20 left-10 w-48 h-48 bg-orange-500/15 rounded-full opacity-15"
           animate={{ 
             scale: [1.2, 1, 1.2],
             opacity: [0.15, 0.25, 0.15]
@@ -90,7 +90,7 @@ const PortfolioSection = () => {
           viewport={{ once: true }}
         >
           <motion.h2 
-            className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 text-modern"
+            className="text-5xl md:text-6xl font-bold text-slate-100 mb-6 text-modern"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -109,7 +109,7 @@ const PortfolioSection = () => {
 
         {/* Enhanced Tabs */}
         <motion.div 
-          className="flex flex-wrap justify-center gap-4 mb-16 from-gray-50 to-gray-100 p-2 rounded-full max-w-5xl mx-auto "
+          className="flex flex-wrap justify-center gap-4 mb-16 bg-slate-900/70 border border-slate-700 p-2 rounded-full max-w-5xl mx-auto "
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -121,8 +121,8 @@ const PortfolioSection = () => {
               onClick={() => setActiveTab(tab.id)}
               className={`relative px-8 py-4 rounded-full font-bold text-sm transition-all duration-300 ${
                 activeTab === tab.id
-                  ? 'bg-gradient-to-r from-primary-500 to-secondary-500 text-white rounded-full shadow-xl transform scale-105'
-                  : 'text-gray-600 hover:text-primary-600 hover:bg-white/80 hover:shadow-md border border-gray-200'
+                  ? 'bg-gradient-to-r from-sky-500 to-orange-500 text-white rounded-full shadow-xl transform scale-105'
+                  : 'text-slate-300 hover:text-sky-300 hover:bg-slate-800 hover:shadow-md border border-slate-700'
               }`}
               whileHover={{ scale: activeTab === tab.id ? 1.05 : 1.02, y: -2 }}
               whileTap={{ scale: 0.98 }}
@@ -172,10 +172,10 @@ const PortfolioSection = () => {
                         </svg>
                       </div>
                       <div>
-                        <h3 className="text-2xl font-bold text-gray-900 text-modern group-hover:text-primary-600 transition-colors duration-300">
+                        <h3 className="text-2xl font-bold text-slate-100 text-modern group-hover:text-sky-300 transition-colors duration-300">
                           {item.title}
                         </h3>
-                        <div className="flex items-center space-x-4 text-sm text-gray-500">
+                        <div className="flex items-center space-x-4 text-sm text-slate-400">
                           <span>{item.industry}</span>
                           <span>•</span>
                           <span>{item.duration}</span>
@@ -184,13 +184,13 @@ const PortfolioSection = () => {
                     </div>
 
                     {/* Description */}
-                    <p className="text-gray-600 leading-relaxed">
+                    <p className="text-slate-300 leading-relaxed">
                       {item.description}
                     </p>
 
                     {/* Metrics */}
                     <div className="space-y-2">
-                      <h4 className="text-sm font-semibold text-gray-700">Key Results:</h4>
+                      <h4 className="text-sm font-semibold text-slate-200">Key Results:</h4>
                       <div className="flex flex-wrap gap-2">
                         {item.metrics.map((metric, metricIndex) => (
                           <span
@@ -218,7 +218,7 @@ const PortfolioSection = () => {
                 {/* Visual Side - Portfolio Image */}
                 <div className="w-full lg:flex-1">
                   <motion.div
-                    className="relative h-80 lg:h-96 rounded-2xl overflow-hidden shadow-xl group-hover:shadow-2xl transition-all duration-500"
+                    className="relative h-80 lg:h-96 rounded-2xl overflow-hidden shadow-xl group-hover:shadow-2xl transition-all duration-500 border border-slate-700"
                     whileHover={{ scale: 1.03 }}
                     transition={{ type: "spring", stiffness: 300, damping: 20 }}
                   >
@@ -235,7 +235,7 @@ const PortfolioSection = () => {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                       
                       {/* Image Loading Effect */}
-                      <div className="absolute inset-0 bg-gradient-to-br from-primary-100 to-secondary-100 opacity-0 group-hover:opacity-20 transition-opacity duration-500"></div>
+                      <div className="absolute inset-0 bg-gradient-to-br from-sky-500/20 to-orange-500/20 opacity-0 group-hover:opacity-20 transition-opacity duration-500"></div>
                       
                       {/* Success Badge Overlay */}
                       <div className="absolute top-4 right-4">
@@ -246,7 +246,7 @@ const PortfolioSection = () => {
 
                       {/* Industry Tag */}
                       <div className="absolute bottom-4 left-4">
-                        <div className="px-3 py-1 bg-white/90 backdrop-blur-sm text-gray-800 rounded-full text-xs font-medium transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-100">
+                        <div className="px-3 py-1 bg-slate-950/90 backdrop-blur-sm text-slate-200 border border-slate-600 rounded-full text-xs font-medium transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-100">
                           {item.industry}
                         </div>
                       </div>
@@ -290,7 +290,7 @@ const PortfolioSection = () => {
           viewport={{ once: true }}
         >
           <motion.button
-            className="inline-flex items-center px-10 py-5 bg-gradient-to-r from-primary-500 to-secondary-500 hover:from-primary-600 hover:to-secondary-600 text-white font-bold rounded-2xl transition-all duration-300 shadow-xl hover:shadow-2xl text-lg"
+            className="inline-flex items-center px-10 py-5 bg-gradient-to-r from-sky-500 to-orange-500 hover:from-sky-400 hover:to-orange-400 text-white font-bold rounded-2xl transition-all duration-300 shadow-xl hover:shadow-2xl text-lg"
             whileHover={{ scale: 1.05, y: -3 }}
             whileTap={{ scale: 0.95 }}
           >

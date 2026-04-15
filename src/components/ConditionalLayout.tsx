@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import Navigation from './Navigation';
 import Footer from './Footer';
 import HashScrollHandler from './HashScrollHandler';
+import FloatingWhatsAppButton from './FloatingWhatsAppButton';
 
 interface ConditionalLayoutProps {
   children: React.ReactNode;
@@ -30,6 +31,7 @@ export default function ConditionalLayout({ children }: ConditionalLayoutProps) 
       <HashScrollHandler />
       <Navigation />
       <main>{children}</main>
+      <FloatingWhatsAppButton />
       <Footer />
     </>
   );

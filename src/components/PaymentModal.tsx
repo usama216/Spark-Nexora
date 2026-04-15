@@ -16,6 +16,7 @@ interface PaymentModalProps {
 
 const PaymentModal = ({ isOpen, onClose, packageData }: PaymentModalProps) => {
   const [isLoading, setIsLoading] = useState(false);
+  const formattedPrice = new Intl.NumberFormat('en-PK').format(packageData.price);
   const [formData, setFormData] = useState({
     customerName: '',
     customerEmail: '',
@@ -78,21 +79,21 @@ const PaymentModal = ({ isOpen, onClose, packageData }: PaymentModalProps) => {
   return (
     <AnimatePresence>
       <motion.div
-        className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+        className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
       >
         <motion.div
-          className="bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto"
+          className="bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto"
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.9, opacity: 0 }}
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="bg-gradient-to-r from-primary-500 to-primary-600 p-6 rounded-t-2xl">
+          <div className="bg-gradient-to-r from-sky-500 to-orange-500 p-6 rounded-t-2xl">
             <div className="flex justify-between items-center">
               <h2 className="text-2xl font-bold text-white">Complete Your Purchase</h2>
               <button
@@ -107,12 +108,12 @@ const PaymentModal = ({ isOpen, onClose, packageData }: PaymentModalProps) => {
           </div>
 
           {/* Package Info */}
-          <div className="p-6 border-b">
-            <h3 className="text-xl font-semibold text-gray-900 mb-2">{packageData.name}</h3>
-            <p className="text-gray-600 mb-4">{packageData.description}</p>
+          <div className="p-6 border-b border-slate-700">
+            <h3 className="text-xl font-semibold text-slate-100 mb-2">{packageData.name}</h3>
+            <p className="text-slate-300 mb-4">{packageData.description}</p>
             <div className="flex justify-between items-center">
-              <span className="text-sm text-gray-500">Total Amount</span>
-              <span className="text-2xl font-bold text-primary-500">${packageData.price}</span>
+              <span className="text-sm text-slate-400">Total Amount (PKR)</span>
+              <span className="text-2xl font-bold text-sky-300">PKR {formattedPrice}</span>
             </div>
           </div>
 
@@ -120,10 +121,10 @@ const PaymentModal = ({ isOpen, onClose, packageData }: PaymentModalProps) => {
           <form onSubmit={handleSubmit} className="p-6 space-y-4">
             {/* Customer Information */}
             <div className="space-y-4">
-              <h4 className="text-lg font-semibold text-gray-900">Customer Information</h4>
+              <h4 className="text-lg font-semibold text-slate-100">Customer Information</h4>
               
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-slate-300 mb-1">
                   Full Name *
                 </label>
                 <input
@@ -132,13 +133,13 @@ const PaymentModal = ({ isOpen, onClose, packageData }: PaymentModalProps) => {
                   value={formData.customerName}
                   onChange={handleInputChange}
                   required
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                  className="w-full px-3 py-2 bg-slate-950 border border-slate-700 text-slate-100 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent placeholder:text-slate-500"
                   placeholder="Enter your full name"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-slate-300 mb-1">
                   Email Address *
                 </label>
                 <input
@@ -147,13 +148,13 @@ const PaymentModal = ({ isOpen, onClose, packageData }: PaymentModalProps) => {
                   value={formData.customerEmail}
                   onChange={handleInputChange}
                   required
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                  className="w-full px-3 py-2 bg-slate-950 border border-slate-700 text-slate-100 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent placeholder:text-slate-500"
                   placeholder="Enter your email"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-slate-300 mb-1">
                   Phone Number
                 </label>
                 <input
@@ -161,7 +162,7 @@ const PaymentModal = ({ isOpen, onClose, packageData }: PaymentModalProps) => {
                   name="customerPhone"
                   value={formData.customerPhone}
                   onChange={handleInputChange}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                  className="w-full px-3 py-2 bg-slate-950 border border-slate-700 text-slate-100 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent placeholder:text-slate-500"
                   placeholder="Enter your phone number"
                 />
               </div>
@@ -169,10 +170,10 @@ const PaymentModal = ({ isOpen, onClose, packageData }: PaymentModalProps) => {
 
             {/* Billing Address */}
             <div className="space-y-4">
-              <h4 className="text-lg font-semibold text-gray-900">Billing Address</h4>
+              <h4 className="text-lg font-semibold text-slate-100">Billing Address</h4>
               
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-slate-300 mb-1">
                   Street Address
                 </label>
                 <input
@@ -180,14 +181,14 @@ const PaymentModal = ({ isOpen, onClose, packageData }: PaymentModalProps) => {
                   name="billingAddress.street"
                   value={formData.billingAddress.street}
                   onChange={handleInputChange}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                  className="w-full px-3 py-2 bg-slate-950 border border-slate-700 text-slate-100 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent placeholder:text-slate-500"
                   placeholder="Enter street address"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-slate-300 mb-1">
                     City
                   </label>
                   <input
@@ -195,13 +196,13 @@ const PaymentModal = ({ isOpen, onClose, packageData }: PaymentModalProps) => {
                     name="billingAddress.city"
                     value={formData.billingAddress.city}
                     onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 text-slate-100 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent placeholder:text-slate-500"
                     placeholder="City"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-slate-300 mb-1">
                     State
                   </label>
                   <input
@@ -209,7 +210,7 @@ const PaymentModal = ({ isOpen, onClose, packageData }: PaymentModalProps) => {
                     name="billingAddress.state"
                     value={formData.billingAddress.state}
                     onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 text-slate-100 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent placeholder:text-slate-500"
                     placeholder="State"
                   />
                 </div>
@@ -217,7 +218,7 @@ const PaymentModal = ({ isOpen, onClose, packageData }: PaymentModalProps) => {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-slate-300 mb-1">
                     ZIP Code
                   </label>
                   <input
@@ -225,20 +226,20 @@ const PaymentModal = ({ isOpen, onClose, packageData }: PaymentModalProps) => {
                     name="billingAddress.zipCode"
                     value={formData.billingAddress.zipCode}
                     onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 text-slate-100 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent placeholder:text-slate-500"
                     placeholder="ZIP Code"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-slate-300 mb-1">
                     Country
                   </label>
                   <select
                     name="billingAddress.country"
                     value={formData.billingAddress.country}
                     onChange={handleInputChange}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 text-slate-100 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent"
                   >
                     <option value="US">United States</option>
                     <option value="CA">Canada</option>
@@ -273,7 +274,7 @@ const PaymentModal = ({ isOpen, onClose, packageData }: PaymentModalProps) => {
                     Processing...
                   </div>
                 ) : (
-                  `Pay $${packageData.price} - Continue to Checkout`
+                  `Pay PKR ${formattedPrice} - Continue to Checkout`
                 )}
               </button>
             </div>

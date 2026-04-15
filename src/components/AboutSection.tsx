@@ -3,293 +3,252 @@
 import { motion } from 'framer-motion';
 
 const AboutSection = () => {
-  const stats = [
-    { 
-      number: '500+', 
-      label: 'Projects Completed', 
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
-      )
+  const edgePoints = [
+    {
+      title: 'Beyond the Template',
+      description:
+        'While the market is flooded with PKR 20k websites that offer little more than a digital business card, we specialize in high-performance engineering. By utilizing Next.js, we build platforms that are up to 10x faster than traditional sites.',
     },
-    { 
-      number: '200%', 
-      label: 'Average Growth', 
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-        </svg>
-      )
+    {
+      title: 'Localized for the Pakistani Market',
+      description:
+        'We do not just build for the global web; we build for the local reality. WhatsApp is the heart of communication and EasyPaisa/JazzCash are engines of commerce, so we integrate these tools natively for zero-friction customer journeys.',
     },
-    { 
-      number: '99%', 
-      label: 'Client Satisfaction', 
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
-        </svg>
-      )
+    {
+      title: 'Our Approach',
+      description:
+        'We are more than a service provider - we are your technical partner. From Next.js to Supabase and AWS, we deliver full-stack expertise to help startups and established brands redefine their digital footprint.',
     },
-    { 
-      number: '24/7', 
-      label: 'Support Available', 
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192L5.636 18.364M12 2.25a9.75 9.75 0 100 19.5 9.75 9.75 0 000-19.5z" />
-        </svg>
-      )
+  ];
+
+  const reasons = [
+    {
+      title: 'Performance Engineering',
+      detail: 'No bloat, no lag - just clean, efficient code.',
+    },
+    {
+      title: 'Strategic Domination',
+      detail: 'We build with your business goals and SEO at the forefront.',
+    },
+    {
+      title: 'Scalable Solutions',
+      detail: 'Architecture that grows as your business grows.',
+    },
+    {
+      title: 'Results-First Mentality',
+      detail: "We don't celebrate when the site launches; we celebrate when your business wins.",
     }
   ];
 
-  const values = [
-    {
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-        </svg>
-      ),
-      title: 'Innovation First',
-      description: 'We leverage cutting-edge technology and creative thinking to deliver solutions that push boundaries and drive results.'
-    },
-    {
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
-      ),
-      title: 'Data-Driven',
-      description: 'Every decision is backed by comprehensive analytics and insights to ensure maximum ROI and measurable success.'
-    },
-    {
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-        </svg>
-      ),
-      title: 'Client-Centric',
-      description: 'Your success is our priority. We build lasting partnerships through transparent communication and exceptional service.'
-    }
+  const missionPoints = [
+    'Engineering for Speed: Utilizing Next.js and modern stacks to build platforms that are 10x faster and more reliable than industry standards.',
+    'Localizing Innovation: Integrating native Pakistani tools like EasyPaisa, JazzCash, and WhatsApp to ensure clients connect effortlessly with their audience.',
+    'Prioritizing Growth: Moving beyond generic templates to provide scalable, secure, and SEO-dominant digital powerhouses.',
+    'Empowering Ambition: Turning bold business ideas into high-converting digital realities through technical precision and strategic design.',
   ];
+
+  const scrollToPackages = () => {
+    const element = document.getElementById('packages');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
-    <section id="about" className="py-24 bg-white relative overflow-hidden px-1 lg:px-16">
-      {/* Background Elements */}
+    <section id="about" className="py-24 bg-slate-950 relative overflow-hidden px-1 lg:px-16">
       <div className="absolute inset-0">
-        <motion.div 
-          className="absolute top-20 right-10 w-64 h-64 bg-primary-50 rounded-full opacity-20"
-          animate={{ 
+        <motion.div
+          className="absolute top-20 right-10 w-64 h-64 bg-sky-500/20 rounded-full opacity-20"
+          animate={{
             scale: [1, 1.2, 1],
-            opacity: [0.2, 0.3, 0.2]
+            opacity: [0.2, 0.3, 0.2],
           }}
-          transition={{ duration: 15, repeat: Infinity, ease: [0.4, 0, 0.6, 1], repeatType: "reverse" }}
+          transition={{ duration: 15, repeat: Infinity, ease: [0.4, 0, 0.6, 1], repeatType: 'reverse' }}
         />
-        <motion.div 
-          className="absolute bottom-20 left-10 w-48 h-48 bg-secondary-50 rounded-full opacity-15"
-          animate={{ 
+        <motion.div
+          className="absolute bottom-20 left-10 w-48 h-48 bg-orange-500/15 rounded-full opacity-15"
+          animate={{
             scale: [1.2, 1, 1.2],
-            opacity: [0.15, 0.25, 0.15]
+            opacity: [0.15, 0.25, 0.15],
           }}
-          transition={{ duration: 18, repeat: Infinity, ease: [0.4, 0, 0.6, 1], repeatType: "reverse" }}
+          transition={{ duration: 18, repeat: Infinity, ease: [0.4, 0, 0.6, 1], repeatType: 'reverse' }}
         />
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
-
-        {/* Section Header */}
-        <motion.div 
-          className="text-center mb-16 lg:mb-20 relative z-10"
+        <motion.div
+          className="text-center mb-16 lg:mb-20"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.25, 0.46, 0.45, 0.94] }}
           viewport={{ once: true }}
         >
-          <motion.h2 
-            className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 text-modern"
+          <p className="text-sm md:text-base uppercase tracking-[0.22em] text-sky-300 font-semibold mb-3">
+            About Us
+          </p>
+          <motion.h2
+            className="text-5xl md:text-6xl font-bold text-slate-100 mb-6 text-modern"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
             viewport={{ once: true }}
           >
-            About <span className="gradient-text">Spark Nexora</span>
+            Where <span className="gradient-text">Performance Meets Ambition</span>
           </motion.h2>
-          <motion.div 
+          <motion.div
             className="w-32 h-1 bg-gradient-to-r from-primary-500 to-primary-600 mx-auto rounded-full mb-8"
             initial={{ width: 0 }}
             whileInView={{ width: 128 }}
             transition={{ duration: 1.5, delay: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
             viewport={{ once: true }}
           />
-          <motion.p 
-            className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed"
+          <motion.p
+            className="text-xl text-slate-300 max-w-4xl mx-auto leading-relaxed"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
             viewport={{ once: true }}
           >
-            We&apos;re a team of digital innovators, creative strategists, and technology experts 
-            dedicated to transforming businesses through cutting-edge digital solutions.
+            At Spark Nexora, we operate on a single, uncompromising principle: ideas are just the beginning; results are what matter.
           </motion.p>
         </motion.div>
 
-        {/* Main Content Grid */}
-        <div className="grid lg:grid-cols-2 gap-16 items-center mb-20">
-          {/* Left Content */}
+        <div className="grid lg:grid-cols-2 gap-8 items-stretch mb-16">
           <motion.div
+            className="card-modern p-8"
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, ease: [0.25, 0.46, 0.45, 0.94] }}
             viewport={{ once: true }}
           >
-            <motion.h3 
-              className="text-3xl font-bold text-gray-900 mb-6 text-modern"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-              viewport={{ once: true }}
-            >
-              Transforming Ideas Into Digital Reality
-            </motion.h3>
-            <motion.p 
-              className="text-lg text-gray-600 mb-8 leading-relaxed"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
-              viewport={{ once: true }}
-            >
-              At Spark Nexora, we believe digital marketing is more than ads and algorithms, it&apos;s about 
-              meaningful connections. Founded with a passion for creativity and technology, our team 
-              blends data-driven strategies with compelling storytelling to help brands shine online.
-            </motion.p>
-            <motion.p 
-              className="text-lg text-gray-600 mb-8 leading-relaxed"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
-              viewport={{ once: true }}
-            >
-              We specialize in helping businesses not only grow but thrive. Every campaign we design 
-              is tailored to your unique audience, industry, and goals. With innovation at the core, 
-              we make sure your brand never gets lost in the digital noise.
-            </motion.p>
+            <h3 className="text-2xl font-bold text-slate-100 mb-4 text-modern">The Problem</h3>
+            <p className="text-slate-300 leading-relaxed">
+              The digital world is crowded, and in Pakistan&apos;s rapidly evolving market, simply being online is no longer a competitive advantage. Most businesses are held back by slow, generic WordPress templates that struggle to rank and fail to convert. We started Spark Nexora to change that.
+            </p>
           </motion.div>
 
-
-          {/* Right Content - Stats */}
           <motion.div
-            className="grid grid-cols-2 gap-8"
+            className="card-modern p-8"
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, ease: [0.25, 0.46, 0.45, 0.94] }}
             viewport={{ once: true }}
           >
-            {stats.map((stat, index) => (
-              <motion.div
-                key={index}
-                className="text-center p-6 card-modern"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.5 + index * 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
-                viewport={{ once: true }}
-                whileHover={{ y: -5, scale: 1.02 }}
-              >
-                <div className="text-primary-600 mb-4 flex justify-center">{stat.icon}</div>
-                <div className="text-3xl font-bold text-primary-600 mb-2">{stat.number}</div>
-                <div className="text-gray-600 font-medium">{stat.label}</div>
-              </motion.div>
-            ))}
+            <h3 className="text-2xl font-bold text-slate-100 mb-4 text-modern">The Nexora Edge</h3>
+            <p className="text-slate-300 leading-relaxed mb-4">
+              We bridge the gap between basic web presence and total digital dominance.
+            </p>
           </motion.div>
         </div>
 
-        {/* Values Section */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.25, 0.46, 0.45, 0.94] }}
           viewport={{ once: true }}
+          className="mb-16"
         >
-          <motion.h3 
-            className="text-4xl font-bold text-center text-gray-900 mb-16 text-modern"
+          <motion.h3
+            className="text-4xl font-bold text-center text-slate-100 mb-12 text-modern"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
             viewport={{ once: true }}
           >
-            Our Core Values
+            Beyond The Template
           </motion.h3>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            {values.map((value, index) => (
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {edgePoints.map((point, index) => (
               <motion.div
                 key={index}
-                className="text-center p-8 card-modern group"
+                className="card-modern p-7"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.5 + index * 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
+                transition={{ duration: 0.8, delay: 0.4 + index * 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
                 viewport={{ once: true }}
-                whileHover={{ y: -10, scale: 1.02 }}
+                whileHover={{ y: -8, scale: 1.02 }}
               >
-                <motion.div 
-                  className="w-16 h-16 bg-gradient-to-br from-primary-500 to-primary-600 rounded-2xl flex items-center justify-center text-white mx-auto mb-6 group-hover:scale-110 transition-transform duration-300"
-                  whileHover={{ rotate: 360 }}
-                  transition={{ duration: 0.6 }}
-                >
-                  {value.icon}
-                </motion.div>
-                <h4 className="text-xl font-bold text-gray-900 mb-4 text-modern">{value.title}</h4>
-                <p className="text-gray-600 leading-relaxed">{value.description}</p>
+                <h4 className="text-xl font-bold text-slate-100 mb-3 text-modern">{point.title}</h4>
+                <p className="text-slate-300 leading-relaxed">{point.description}</p>
               </motion.div>
             ))}
           </div>
         </motion.div>
 
-        {/* Mission & Vision */}
-        <div className="grid md:grid-cols-2 gap-8 mt-20">
-          <motion.div 
-            className="p-8 rounded-3xl bg-gradient-to-br from-primary-500 to-primary-600 text-white relative overflow-hidden group"
-            whileHover={{ y: -5, scale: 1.02 }}
+        <motion.div
+          className="card-modern p-8 md:p-10"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
+          viewport={{ once: true }}
+        >
+          <h3 className="text-3xl font-bold text-slate-100 mb-8 text-modern">Why Choose Spark Nexora?</h3>
+          <div className="grid md:grid-cols-2 gap-5 mb-8">
+            {reasons.map((item) => (
+              <div key={item.title} className="p-5 rounded-2xl border border-slate-700 bg-slate-900/60">
+                <h4 className="text-slate-100 font-semibold mb-2">{item.title}</h4>
+                <p className="text-slate-300 text-sm leading-relaxed">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-slate-300 leading-relaxed mb-6 text-center">
+            Don&apos;t just launch. Elevate your brand and redefine your digital footprint with Spark Nexora.
+          </p>
+          <div className="flex justify-center">
+            <motion.button
+              onClick={scrollToPackages}
+              className="btn-primary"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+            >
+              Explore Packages
+            </motion.button>
+          </div>
+        </motion.div>
+
+        <div className="grid lg:grid-cols-2 gap-8 mt-16">
+          <motion.div
+            className="card-modern p-8"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
+            transition={{ duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
             viewport={{ once: true }}
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            <div className="relative z-10">
-              <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mb-6">
-                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                </svg>
-              </div>
-              <h4 className="text-2xl font-bold mb-4 text-modern">Our Vision</h4>
-              <p className="text-white/90 leading-relaxed">
-                To be a catalyst for growth, empowering businesses to achieve remarkable digital success 
-                and become industry leaders in their respective markets.
-              </p>
-            </div>
+            <h3 className="text-3xl font-bold text-slate-100 mb-5 text-modern">Our Vision</h3>
+            <p className="text-slate-300 leading-relaxed mb-4">
+              To redefine the digital landscape of Pakistan by replacing outdated, sluggish web templates with high-performance, future-proof engineering. We envision Spark Nexora as the national benchmark for digital excellence, where every ambitious business has the infrastructure to not just compete, but to dominate the global market.
+            </p>
+            <p className="text-slate-300 leading-relaxed">
+              We exist to be the spark that fuels your evolution - a high-performance catalyst empowering businesses to transcend standard growth and achieve extraordinary digital success.
+            </p>
           </motion.div>
 
-          <motion.div 
-            className="p-8 rounded-3xl bg-gradient-to-br from-secondary-500 to-primary-500 text-white relative overflow-hidden group"
-            whileHover={{ y: -5, scale: 1.02 }}
+          <motion.div
+            className="card-modern p-8"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
+            transition={{ duration: 0.9, delay: 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
             viewport={{ once: true }}
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            <div className="relative z-10">
-              <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mb-6">
-                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-              </div>
-              <h4 className="text-2xl font-bold mb-4 text-modern">Our Mission</h4>
-              <p className="text-white/90 leading-relaxed">
-                Deliver smart, scalable, and sustainable marketing solutions that create measurable impact, 
-                drive growth, and build lasting success for our clients.
-              </p>
-            </div>
+            <h3 className="text-3xl font-bold text-slate-100 mb-5 text-modern">Our Mission</h3>
+            <p className="text-slate-300 leading-relaxed mb-5">
+              Our mission is to bridge the gap between having a presence and achieving market leadership. We deliver results-driven web development by:
+            </p>
+            <ul className="space-y-3">
+              {missionPoints.map((point) => (
+                <li key={point} className="flex items-start text-slate-300 text-sm leading-relaxed">
+                  <svg className="w-4 h-4 mt-0.5 mr-2 text-emerald-400 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                    <path
+                      fillRule="evenodd"
+                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
           </motion.div>
         </div>
       </div>

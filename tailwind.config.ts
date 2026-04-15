@@ -45,6 +45,14 @@ const config: Config = {
           800: '#1e293b',
           900: '#0f172a',
         },
+        spark: {
+          blue: '#22d3ee',
+          electric: '#38bdf8',
+          orange: '#ff7a18',
+          ember: '#ff9f1a',
+          dark: '#0a0f1c',
+          panel: '#111827',
+        },
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],

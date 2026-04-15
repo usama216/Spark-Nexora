@@ -169,19 +169,19 @@ const ContactSection = () => {
     }
   };
 
-  const handlePhoneClick = () => {
-    window.open('tel:+447411504773', '_self');
+  const handleWhatsAppClick = () => {
+    window.open('https://wa.me/923084577766', '_blank');
   };
 
   const handleEmailClick = () => {
-    const email = 'sparknexora@gmail.com';
-    const subject = 'Inquiry from Website';
+    const email = 'sparknexorainfo@gmail.com';
+    const subject = 'Project Inquiry from Website';
     const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodeURIComponent(subject)}`;
     window.open(gmailUrl, '_blank');
   };
 
   const handleLocationClick = () => {
-    const address = 'Office 14691 182-184 High Street North East Ham London E6 2JA';
+    const address = 'Islamabad Capital Territory';
     const encodedAddress = encodeURIComponent(address);
     window.open(`https://www.google.com/maps/search/?api=1&query=${encodedAddress}`, '_blank');
   };
@@ -194,9 +194,9 @@ const ContactSection = () => {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
         </svg>
       ),
-      title: 'Office Address',
-      details: 'Office 14691 182-184 High Street North East Ham London E6 2JA',
-      action: 'Get Directions',
+      title: 'Location',
+      details: 'Spark Nexora HQ, Islamabad Capital Territory\nAvailable: Monday - Friday, 10:00 AM - 6:00 PM',
+      action: 'View Location',
       onClick: handleLocationClick
     },
     {
@@ -205,10 +205,10 @@ const ContactSection = () => {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
         </svg>
       ),
-      title: 'Phone Number',
-      details: '+44 7411 504 773',
-      action: 'Call Now',
-      onClick: handlePhoneClick
+      title: 'WhatsApp',
+      details: '+92 308 4577766',
+      action: 'Start WhatsApp Chat',
+      onClick: handleWhatsAppClick
     },
     {
       icon: (
@@ -217,7 +217,7 @@ const ContactSection = () => {
         </svg>
       ),
       title: 'Email Address',
-      details: 'sparknexora@gmail.com',
+      details: 'sparknexorainfo@gmail.com',
       action: 'Send Email',
       onClick: handleEmailClick
     }
@@ -237,15 +237,15 @@ const ContactSection = () => {
   return (
     <>
       <ToastContainer toasts={toasts} onRemoveToast={removeToast} />
-      <section id="contact" className="relative px-24 py-24 bg-gradient-to-br from-primary-50 via-white to-secondary-50 overflow-hidden">
+      <section id="contact" className="relative px-4 sm:px-6 lg:px-24 py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 overflow-hidden">
       {/* Brand Color Background Effects */}
       <div className="absolute inset-0">
         {/* Subtle Pattern */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,80,115,0.05)_0%,transparent_50%)]"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(56,189,248,0.12)_0%,transparent_50%)]"></div>
         
         {/* Floating Brand Elements */}
         <motion.div 
-          className="absolute top-20 right-20 w-72 h-72 bg-gradient-to-br from-primary-100/30 to-primary-200/30 rounded-full blur-3xl"
+          className="absolute top-10 sm:top-20 right-4 sm:right-20 w-48 h-48 sm:w-72 sm:h-72 bg-gradient-to-br from-sky-500/25 to-sky-300/20 rounded-full blur-3xl"
           animate={{ 
             x: [0, 30, 0],
             y: [0, -20, 0],
@@ -254,7 +254,7 @@ const ContactSection = () => {
           transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div 
-          className="absolute bottom-20 left-20 w-64 h-64 bg-gradient-to-br from-secondary-100/30 to-secondary-200/30 rounded-full blur-3xl"
+          className="absolute bottom-10 sm:bottom-20 left-4 sm:left-20 w-44 h-44 sm:w-64 sm:h-64 bg-gradient-to-br from-orange-500/20 to-orange-300/15 rounded-full blur-3xl"
           animate={{ 
             x: [0, -25, 0],
             y: [0, 25, 0],
@@ -285,14 +285,14 @@ const ContactSection = () => {
       <div className="container mx-auto px-4 relative z-10">
         {/* Modern Header with Brand Colors */}
         <motion.div 
-          className="text-center mb-20"
+          className="text-center mb-12 sm:mb-16 lg:mb-20"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.25, 0.46, 0.45, 0.94] }}
           viewport={{ once: true }}
         >
           <motion.div 
-            className="inline-flex items-center space-x-2 px-4 py-2 bg-primary-100 rounded-full border border-primary-200 mb-6"
+            className="inline-flex items-center space-x-2 px-4 py-2 bg-slate-900/80 rounded-full border border-sky-400/30 mb-6"
             initial={{ opacity: 0, scale: 0.8, y: 20 }}
             whileInView={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -300,34 +300,31 @@ const ContactSection = () => {
             whileHover={{ scale: 1.05 }}
           >
             <div className="w-2 h-2 bg-primary-500 rounded-full"></div>
-            <span className="text-primary-700 font-semibold text-sm">GET IN TOUCH</span>
+            <span className="text-sky-300 font-semibold text-sm">CONTACT US</span>
           </motion.div>
           
           <motion.h2 
-            className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 leading-tight"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-slate-100 mb-5 sm:mb-6 leading-tight"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, delay: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
             viewport={{ once: true }}
           >
-            Let&apos;s Create Something{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-secondary-600">
-              Amazing
-            </span>
+            Let&apos;s Start Your Transformation
           </motion.h2>
           
           <motion.p 
-            className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed"
+            className="text-base sm:text-lg md:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed px-2"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
             viewport={{ once: true }}
           >
-            Ready to take your business to the next level? We&apos;re here to help you achieve your digital goals with innovative solutions.
+            Whether you&apos;re ready to launch a custom web app or need a high-converting corporate site, our team is ready to deploy.
           </motion.p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-3 gap-12">
+        <div className="grid lg:grid-cols-3 gap-8 lg:gap-12">
           {/* Contact Information Cards with Brand Colors */}
           <div className="lg:col-span-1 space-y-6">
             {contactInfo.map((info, index) => (
@@ -340,16 +337,16 @@ const ContactSection = () => {
                 viewport={{ once: true }}
                 whileHover={{ y: -5 }}
               >
-                <div className="p-6 bg-white rounded-2xl shadow-lg border border-gray-100 group-hover:shadow-xl group-hover:border-primary-200 transition-all duration-300">
+                <div className="p-6 bg-slate-900/80 rounded-2xl shadow-lg border border-slate-700 group-hover:shadow-xl group-hover:border-sky-400/60 transition-all duration-300">
                   <div className="flex items-start space-x-4">
                     <div className="w-12 h-12 bg-gradient-to-br from-primary-500 to-primary-600 rounded-xl flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-300">
                       {info.icon}
                     </div>
                     <div className="flex-1">
-                      <h4 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-primary-600 transition-colors duration-300">
+                      <h4 className="text-lg font-bold text-slate-100 mb-2 group-hover:text-sky-300 transition-colors duration-300">
                         {info.title}
                       </h4>
-                      <p className="text-gray-600 mb-3 text-sm leading-relaxed">
+                      <p className="text-slate-300 mb-3 text-sm leading-relaxed whitespace-pre-line">
                         {info.details}
                       </p>
                       <button 
@@ -377,26 +374,26 @@ const ContactSection = () => {
             viewport={{ once: true }}
           >
             <motion.div 
-              className="p-8 bg-white rounded-3xl shadow-xl border border-gray-100"
+              className="p-5 sm:p-6 lg:p-8 bg-slate-900/85 rounded-3xl shadow-xl border border-slate-700"
               whileHover={{ y: -5 }}
               transition={{ type: "spring", stiffness: 300 }}
             >
               <motion.div 
-                className="mb-8"
+                className="mb-6 sm:mb-8"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
                 viewport={{ once: true }}
               >
-                <h3 className="text-3xl font-bold text-gray-900 mb-4">
-                  Send us a <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-secondary-600">Message</span>
+                <h3 className="text-2xl sm:text-3xl font-bold text-slate-100 mb-4">
+                  Request a <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-secondary-600">Performance Consultation</span>
                 </h3>
-                <p className="text-gray-600 text-lg">
-                  Fill out the form below and we&apos;ll get back to you within 24 hours.
+                <p className="text-slate-300 text-base sm:text-lg">
+                  Fill out the form below, and our lead developer will get back to you within 24 hours with a strategy to elevate your brand.
                 </p>
               </motion.div>
               
-              <form onSubmit={handleSubmit} className="space-y-8">
+              <form onSubmit={handleSubmit} className="space-y-6 sm:space-y-8">
                 {/* Floating Label Inputs */}
                 <div className="grid md:grid-cols-2 gap-6">
                   <motion.div 

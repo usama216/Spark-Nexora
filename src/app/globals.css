@@ -11,7 +11,10 @@ html {
 
 body {
   font-family: 'Inter', sans-serif;
-  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.12), transparent 35%),
+    radial-gradient(circle at 80% 0%, rgba(255, 122, 24, 0.08), transparent 30%),
+    linear-gradient(135deg, #070b14 0%, #0a0f1c 45%, #0f172a 100%);
+  color: #e2e8f0;
   min-height: 100vh;
 }
 
@@ -21,16 +24,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #0b1220;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #005073;
+  background: #1e293b;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #004060;
+  background: #38bdf8;
 }
 
 /* Smooth scrolling for anchor links */
@@ -54,14 +57,14 @@ html {
 
 /* Modern Design System */
 .gradient-text {
-  background: linear-gradient(135deg, #005073, #0ea5e9);
+  background: linear-gradient(135deg, #38bdf8, #22d3ee, #ff9f1a);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .gradient-bg {
-  background: linear-gradient(135deg, #005073 0%, #0ea5e9 100%);
+  background: linear-gradient(135deg, #0ea5e9 0%, #ff7a18 100%);
 }
 
 .glass {
@@ -78,15 +81,15 @@ html {
 
 /* Modern Button Styles */
 .btn-primary {
-  @apply bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white font-semibold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl;
+  @apply bg-gradient-to-r from-sky-500 to-orange-500 hover:from-sky-400 hover:to-orange-400 text-white font-semibold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-sky-500/30;
 }
 
 .btn-secondary {
-  @apply bg-gradient-to-r from-secondary-500 to-primary-500 hover:from-secondary-600 hover:to-primary-600 text-white font-semibold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl;
+  @apply bg-slate-900/70 border border-slate-700 hover:border-sky-400 text-slate-100 font-semibold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-sky-500/20;
 }
 
 .btn-outline {
-  @apply border-2 border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white font-semibold py-4 px-8 rounded-2xl transition-all duration-300;
+  @apply border-2 border-sky-400 text-sky-300 hover:bg-sky-500 hover:text-white font-semibold py-4 px-8 rounded-2xl transition-all duration-300;
 }
 
 .btn-ghost {
@@ -95,7 +98,7 @@ html {
 
 /* Modern Card Styles */
 .card-modern {
-  @apply bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl border border-white/20 hover:shadow-2xl transition-all duration-300;
+  @apply bg-slate-900/70 backdrop-blur-sm rounded-3xl shadow-xl border border-slate-700/60 hover:shadow-2xl hover:border-sky-400/60 transition-all duration-300;
 }
 
 .card-glass {
@@ -109,7 +112,7 @@ html {
 
 /* Animated Background */
 .animated-bg {
-  background: linear-gradient(-45deg, #005073, #0ea5e9, #005073, #0ea5e9);
+  background: linear-gradient(-45deg, #0a0f1c, #0f172a, #0b2440, #111827);
   background-size: 400% 400%;
   animation: gradientShift 15s ease infinite;
 }

@@ -69,7 +69,7 @@ const Navigation = () => {
 
   return (
     <motion.nav 
-      className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200/50 shadow-lg"
+      className="fixed top-0 left-0 right-0 z-50 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80 shadow-lg"
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -101,8 +101,8 @@ const Navigation = () => {
               />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-[#006287] text-modern">Spark Nexora</h1>
-              <p className="text-xs text-gray-500">Digital Innovation</p>
+              <h1 className="text-xl font-bold text-sky-300 text-modern">Spark Nexora</h1>
+              <p className="text-xs text-slate-400">Digital Innovation</p>
             </div>
           </motion.button>
 
@@ -112,7 +112,7 @@ const Navigation = () => {
               <motion.button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="px-4 py-2 rounded-xl text-gray-700 hover:text-primary-600 hover:bg-primary-50 transition-all duration-300 group"
+                className="px-4 py-2 rounded-xl text-slate-200 hover:text-sky-300 hover:bg-slate-900 transition-all duration-300 group"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.95 }}
                 initial={{ opacity: 0, y: -20 }}
@@ -127,7 +127,7 @@ const Navigation = () => {
           {/* CTA Button */}
           <motion.button
             onClick={() => scrollToSection('contact')}
-            className="hidden lg:flex items-center space-x-2 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+            className="hidden lg:flex items-center space-x-2 bg-gradient-to-r from-sky-500 to-orange-500 hover:from-sky-400 hover:to-orange-400 text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-sky-500/30 transition-all duration-300"
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
             initial={{ opacity: 0, scale: 0.8 }}
@@ -143,7 +143,7 @@ const Navigation = () => {
           {/* Mobile Menu Button */}
           <motion.button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="lg:hidden p-2 rounded-xl text-gray-700 hover:bg-gray-100 transition-colors duration-300"
+            className="lg:hidden p-2 rounded-xl text-slate-200 hover:bg-slate-900 transition-colors duration-300"
             whileTap={{ scale: 0.95 }}
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -171,7 +171,7 @@ const Navigation = () => {
               <motion.button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="w-full px-4 py-3 rounded-xl text-gray-700 hover:text-primary-600 hover:bg-primary-50 transition-all duration-300"
+                className="w-full px-4 py-3 rounded-xl text-slate-200 hover:text-sky-300 hover:bg-slate-900 transition-all duration-300"
                 whileHover={{ x: 5 }}
                 whileTap={{ scale: 0.98 }}
                 initial={{ opacity: 0, x: -20 }}
@@ -184,7 +184,7 @@ const Navigation = () => {
             
             <motion.button
               onClick={() => scrollToSection('contact')}
-              className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300 mt-4"
+              className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-sky-500 to-orange-500 hover:from-sky-400 hover:to-orange-400 text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-sky-500/30 transition-all duration-300 mt-4"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               initial={{ opacity: 0, y: 20 }}

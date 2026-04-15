@@ -113,11 +113,11 @@ const TestimonialsSection = () => {
   ];
 
   return (
-    <section id="testimonials" className="px-1 lg:px-16 py-24 bg-white relative overflow-hidden">
+    <section id="testimonials" className="px-1 lg:px-16 py-24 bg-slate-950 relative overflow-hidden">
       {/* Background Elements */}
       <div className="absolute inset-0">
         <motion.div 
-          className="absolute top-20 left-10 w-64 h-64 bg-primary-50 rounded-full opacity-20"
+          className="absolute top-20 left-10 w-64 h-64 bg-sky-500/20 rounded-full opacity-20"
           animate={{ 
             scale: [1, 1.2, 1],
             opacity: [0.2, 0.3, 0.2]
@@ -125,7 +125,7 @@ const TestimonialsSection = () => {
           transition={{ duration: 15, repeat: Infinity, ease: [0.4, 0, 0.6, 1], repeatType: "reverse" }}
         />
         <motion.div 
-          className="absolute bottom-20 right-10 w-48 h-48 bg-secondary-50 rounded-full opacity-15"
+          className="absolute bottom-20 right-10 w-48 h-48 bg-orange-500/15 rounded-full opacity-15"
           animate={{ 
             scale: [1.2, 1, 1.2],
             opacity: [0.15, 0.25, 0.15]
@@ -144,7 +144,7 @@ const TestimonialsSection = () => {
           viewport={{ once: true }}
         >
           <motion.h2 
-            className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 text-modern"
+            className="text-5xl md:text-6xl font-bold text-slate-100 mb-6 text-modern"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -160,7 +160,7 @@ const TestimonialsSection = () => {
             viewport={{ once: true }}
           />
           <motion.p 
-            className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed"
+            className="text-xl text-slate-300 max-w-4xl mx-auto leading-relaxed"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -253,18 +253,18 @@ const TestimonialsSection = () => {
                   </div>
 
                   {/* Testimonial Text */}
-                  <blockquote className="text-gray-700 mb-6 leading-relaxed italic flex-grow">
+                  <blockquote className="text-slate-300 mb-6 leading-relaxed italic flex-grow">
                     &ldquo;{testimonial.text}&rdquo;
                   </blockquote>
 
                   {/* Results */}
                   <div className="mb-6">
-                    <h4 className="text-sm font-semibold text-gray-700 mb-3">Key Results:</h4>
+                    <h4 className="text-sm font-semibold text-slate-200 mb-3">Key Results:</h4>
                     <div className="flex flex-wrap gap-2">
                       {testimonial.results.map((result, resultIndex) => (
                         <span
                           key={resultIndex}
-                          className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium"
+                          className="px-3 py-1 bg-emerald-900/50 text-emerald-300 rounded-full text-xs font-medium border border-emerald-700/50"
                         >
                           {result}
                         </span>
@@ -286,9 +286,9 @@ const TestimonialsSection = () => {
                       <div className="absolute inset-0 bg-gradient-to-br from-primary-500/20 to-secondary-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="font-semibold text-gray-900 truncate">{testimonial.name}</div>
-                      <div className="text-sm text-gray-600 truncate">{testimonial.role}</div>
-                      <div className="text-sm text-primary-600 font-medium truncate">{testimonial.company}</div>
+                      <div className="font-semibold text-slate-100 truncate">{testimonial.name}</div>
+                      <div className="text-sm text-slate-400 truncate">{testimonial.role}</div>
+                      <div className="text-sm text-sky-300 font-medium truncate">{testimonial.company}</div>
                     </div>
                   </div>
 
@@ -318,13 +318,13 @@ const TestimonialsSection = () => {
           viewport={{ once: true }}
         >
           <motion.div 
-            className="bg-gradient-to-r from-primary-500 to-primary-600 p-12 rounded-3xl text-white relative overflow-hidden"
+            className="bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-700 p-12 rounded-3xl text-white relative overflow-hidden"
             whileHover={{ scale: 1.02 }}
             transition={{ type: "spring", stiffness: 300 }}
           >
-            <div className="absolute inset-0 opacity-10">
-              <div className="absolute top-0 left-0 w-32 h-32 bg-white rounded-full -translate-x-16 -translate-y-16"></div>
-              <div className="absolute bottom-0 right-0 w-40 h-40 bg-white rounded-full translate-x-20 translate-y-20"></div>
+            <div className="absolute inset-0 opacity-20">
+              <div className="absolute top-0 left-0 w-32 h-32 bg-sky-500/30 rounded-full -translate-x-16 -translate-y-16"></div>
+              <div className="absolute bottom-0 right-0 w-40 h-40 bg-orange-500/20 rounded-full translate-x-20 translate-y-20"></div>
             </div>
 
             <div className="relative z-10">
@@ -353,7 +353,7 @@ const TestimonialsSection = () => {
                     element.scrollIntoView({ behavior: 'smooth' });
                   }
                 }}
-                className="bg-white text-primary-600 hover:bg-gray-100 font-bold py-4 px-10 rounded-2xl transition-all duration-300 relative overflow-hidden text-lg shadow-lg hover:shadow-xl"
+                className="bg-gradient-to-r from-sky-500 to-orange-500 hover:from-sky-400 hover:to-orange-400 text-white font-bold py-4 px-10 rounded-2xl transition-all duration-300 relative overflow-hidden text-lg shadow-lg hover:shadow-xl"
                 whileHover={{ 
                   scale: 1.05,
                   boxShadow: "0 15px 35px rgba(255, 255, 255, 0.3)"
@@ -400,14 +400,14 @@ const TestimonialsSection = () => {
         .swiper-pagination-custom .swiper-pagination-bullet {
           width: 12px;
           height: 12px;
-          background: #e5e7eb;
+          background: #334155;
           opacity: 1;
           margin: 0 6px;
           transition: all 0.3s ease;
         }
         
         .swiper-pagination-custom .swiper-pagination-bullet-active {
-          background: #005073;
+          background: #38bdf8;
           transform: scale(1.2);
         }
       `}</style>
