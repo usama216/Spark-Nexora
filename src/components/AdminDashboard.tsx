@@ -7,6 +7,7 @@ import StatsOverview from './admin/StatsOverview';
 import ContactsTable from './admin/ContactsTable';
 import RecentContacts from './admin/RecentContacts';
 import AnalyticsChart from './admin/AnalyticsChart';
+import { getApiBaseUrl } from '@/lib/api';
 
 interface DashboardStats {
   overview: {
@@ -24,7 +25,7 @@ interface DashboardStats {
 }
 
 interface Contact {
-  _id: string;
+  id: string;
   name: string;
   email: string;
   phone?: string;
@@ -61,15 +62,39 @@ const AdminDashboard = () => {
     search: ''
   });
 
-  const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.sparknexora.com/api';
+  const API_BASE_URL = getApiBaseUrl();
 
   // Fetch dashboard statistics
   const fetchStats = useCallback(async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/admin/dashboard`);
+      const token = localStorage.getItem('authToken');
+      const response = await fetch(`${API_BASE_URL}/admin/dashboard`, {
+        headers: token
+          ? {
+              Authorization: `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            }
+          : undefined
+      });
       if (!response.ok) throw new Error('Failed to fetch stats');
       const data = await response.json();
-      setStats(data.data);
+      const overview = data?.data?.overview;
+      const recentContacts = data?.data?.recentActivity?.contacts || [];
+
+      setStats({
+        overview: {
+          totalContacts: overview?.contacts?.total || 0,
+          newContacts: overview?.contacts?.new || 0,
+          readContacts: 0,
+          repliedContacts: overview?.contacts?.replied || 0,
+          closedContacts: 0,
+          recentContacts: recentContacts.length,
+          monthlyContacts: recentContacts.length
+        },
+        priorityStats: [],
+        serviceStats: [],
+        dailyStats: []
+      });
     } catch (err) {
       console.error('Error fetching stats:', err);
       setError('Failed to load dashboard statistics');
@@ -101,7 +126,15 @@ const AdminDashboard = () => {
   // Fetch recent contacts
   const fetchRecentContacts = useCallback(async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/admin/recent?limit=5`);
+      const token = localStorage.getItem('authToken');
+      const response = await fetch(`${API_BASE_URL}/admin/recent?limit=5`, {
+        headers: token
+          ? {
+              Authorization: `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            }
+          : undefined
+      });
       if (!response.ok) throw new Error('Failed to fetch recent contacts');
       const data = await response.json();
       setRecentContacts(data.data);

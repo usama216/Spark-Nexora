@@ -1,4 +1,5 @@
 import { loadStripe } from '@stripe/stripe-js';
+import { getApiBaseUrl } from './api';
 
 // Initialize Stripe with your publishable key
 export const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
@@ -13,7 +14,7 @@ export const createCheckoutSession = async (paymentData: {
   billingAddress?: any;
 }) => {
   try {
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/payment/create-checkout-session`, {
+    const response = await fetch(`${getApiBaseUrl()}/payment/create-checkout-session`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -36,7 +37,7 @@ export const createCheckoutSession = async (paymentData: {
 
 export const getPaymentStatus = async (sessionId: string) => {
   try {
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/payment/status/${sessionId}`);
+    const response = await fetch(`${getApiBaseUrl()}/payment/status/${sessionId}`);
     const data = await response.json();
 
     if (!data.success) {

@@ -3,6 +3,7 @@
 import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
+import { getApiBaseUrl } from '@/lib/api';
 
 
 interface PaymentData {
@@ -48,7 +49,7 @@ const PaymentSuccessContent = () => {
 
     const fetchPaymentStatus = async () => {
       try {
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/payment/success?session_id=${sessionId}`);
+        const response = await fetch(`${getApiBaseUrl()}/payment/success?session_id=${sessionId}`);
         const data = await response.json();
 
         if (data.success) {

@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { getApiBaseUrl } from '@/lib/api';
 
 interface User {
   id: string;
@@ -62,7 +63,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   const login = async (email: string, password: string): Promise<boolean> => {
     try {
       setIsLoading(true);
-      const backendUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.sparknexora.com/api';
+      const backendUrl = getApiBaseUrl();
       const response = await fetch(`${backendUrl}/auth/login`, {
         method: 'POST',
         headers: {

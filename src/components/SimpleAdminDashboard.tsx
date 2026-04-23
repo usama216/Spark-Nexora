@@ -7,9 +7,10 @@ import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/useToast';
 import ToastContainer from './ToastContainer';
 import ConfirmationModal from './ConfirmationModal';
+import { getApiBaseUrl } from '@/lib/api';
 
 interface Contact {
-  _id: string;
+  id: string;
   name: string;
   email: string;
   phone?: string;
@@ -30,7 +31,7 @@ interface Contact {
 }
 
 interface Payment {
-  _id: string;
+  id: string;
   customerName: string;
   customerEmail: string;
   packageName: string;
@@ -42,7 +43,7 @@ interface Payment {
   createdAt: string;
   paidAt?: string;
   order?: {
-    _id: string;
+    id: string;
     orderNumber: string;
     status: string;
     serviceStartDate?: string;
@@ -67,7 +68,7 @@ const SimpleAdminDashboard = () => {
   
   const { user, logout } = useAuth();
   const router = useRouter();
-  const { toasts, showSuccess, showError, showWarning, removeToast } = useToast();
+  const { toasts, showSuccess, showError, removeToast } = useToast();
 
   // Real payments data from backend
   const [payments, setPayments] = useState<Payment[]>([]);
@@ -84,7 +85,7 @@ const SimpleAdminDashboard = () => {
     recentPayments: 0
   });
 
-  const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.sparknexora.com/api';
+  const API_BASE_URL = getApiBaseUrl();
 
   // Fetch payments from backend
   const fetchPayments = useCallback(async () => {
@@ -199,7 +200,7 @@ const SimpleAdminDashboard = () => {
     if (!contactToDelete) return;
 
     try {
-      const response = await fetch(`${API_BASE_URL}/contact/${contactToDelete._id}`, {
+      const response = await fetch(`${API_BASE_URL}/contact/${contactToDelete.id}`, {
         method: 'DELETE'
       });
 
@@ -472,7 +473,7 @@ const SimpleAdminDashboard = () => {
             <div className="divide-y divide-gray-200">
               {contacts.map((contact, index) => (
                 <motion.div
-                  key={contact._id}
+                  key={contact.id}
                   className="p-6 hover:bg-gray-50 transition-colors"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -512,7 +513,7 @@ const SimpleAdminDashboard = () => {
                     <div className="flex items-center space-x-2 ml-4">
                       <select
                         value={contact.status}
-                        onChange={(e) => updateStatus(contact._id, e.target.value)}
+                        onChange={(e) => updateStatus(contact.id, e.target.value)}
                         className="text-xs border border-gray-300 rounded px-2 py-1"
                       >
                         <option value="new">New</option>
@@ -598,7 +599,7 @@ const SimpleAdminDashboard = () => {
                 <div className="divide-y divide-gray-200">
                   {payments.map((payment, index) => (
                     <motion.div
-                      key={payment._id}
+                      key={payment.id}
                       className="p-6 hover:bg-gray-50 transition-colors"
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -749,7 +750,7 @@ const SimpleAdminDashboard = () => {
                 </button>
                 <button
                   onClick={() => {
-                    updateStatus(selectedContact._id, 'replied');
+                    updateStatus(selectedContact.id, 'replied');
                     setShowModal(false);
                   }}
                   className="px-4 py-2 bg-primary-600 text-white text-sm rounded-md hover:bg-primary-700"

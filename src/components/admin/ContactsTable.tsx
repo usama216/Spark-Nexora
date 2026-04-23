@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { useState } from 'react';
 
 interface Contact {
-  _id: string;
+  id: string;
   name: string;
   email: string;
   phone?: string;
@@ -94,7 +94,7 @@ const ContactsTable = ({
     if (selectedContacts.length === contacts.length) {
       setSelectedContacts([]);
     } else {
-      setSelectedContacts(contacts.map(contact => contact._id));
+      setSelectedContacts(contacts.map(contact => contact.id));
     }
   };
 
@@ -250,7 +250,7 @@ const ContactsTable = ({
           <tbody className="bg-white divide-y divide-gray-200">
             {contacts.map((contact, index) => (
               <motion.tr
-                key={contact._id}
+                key={contact.id}
                 className="hover:bg-gray-50"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -259,8 +259,8 @@ const ContactsTable = ({
                 <td className="px-6 py-4 whitespace-nowrap">
                   <input
                     type="checkbox"
-                    checked={selectedContacts.includes(contact._id)}
-                    onChange={() => handleSelectContact(contact._id)}
+                    checked={selectedContacts.includes(contact.id)}
+                    onChange={() => handleSelectContact(contact.id)}
                     className="rounded border-gray-300 text-primary-600 focus:ring-primary-500"
                   />
                 </td>
@@ -298,7 +298,7 @@ const ContactsTable = ({
                   <div className="flex space-x-2">
                     <select
                       value={contact.status}
-                      onChange={(e) => onUpdateStatus(contact._id, e.target.value)}
+                      onChange={(e) => onUpdateStatus(contact.id, e.target.value)}
                       className="text-xs border border-gray-300 rounded px-2 py-1"
                     >
                       <option value="new">New</option>
@@ -307,13 +307,13 @@ const ContactsTable = ({
                       <option value="closed">Closed</option>
                     </select>
                     <button
-                      onClick={() => setShowNoteModal(contact._id)}
+                      onClick={() => setShowNoteModal(contact.id)}
                       className="text-primary-600 hover:text-primary-900 text-xs"
                     >
                       Note
                     </button>
                     <button
-                      onClick={() => onDeleteContact(contact._id)}
+                      onClick={() => onDeleteContact(contact.id)}
                       className="text-red-600 hover:text-red-900 text-xs"
                     >
                       Delete

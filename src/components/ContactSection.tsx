@@ -4,24 +4,22 @@ import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { useToast } from '@/hooks/useToast';
 import ToastContainer from './ToastContainer';
+import { getApiBaseUrl } from '@/lib/api';
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    subject:'',
     company: '',
-    service: '',
-    message: '',
-    budget: '',
-    timeline: ''
+    website: '',
+    projectGoals: ''
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
-  const { toasts, showSuccess, showError, showWarning, removeToast } = useToast();
+  const { toasts, showSuccess, showError, removeToast } = useToast();
 
   // Validation functions
   const validateField = (name: string, value: string): string => {
@@ -39,24 +37,25 @@ const ContactSection = () => {
         return '';
       
       case 'phone':
-        if (value && value.length > 20) return 'Phone number cannot exceed 20 characters';
-        if (value && !/^[\+]?[0-9\s\-\(\)]+$/.test(value)) return 'Please enter a valid phone number';
+        if (!value.trim()) return 'Phone number is required';
+        if (value.length > 20) return 'Phone number cannot exceed 20 characters';
+        if (!/^[\+]?[0-9\s\-\(\)]+$/.test(value)) return 'Please enter a valid phone number';
         return '';
       
       case 'company':
-        if (value && value.length > 100) return 'Company name cannot exceed 100 characters';
+        if (!value.trim()) return 'Business name is required';
+        if (value.length > 100) return 'Business name cannot exceed 100 characters';
         return '';
       
-      case 'subject':
-        if (!value.trim()) return 'Subject is required';
-        if (value.trim().length < 5) return 'Subject must be at least 5 characters';
-        if (value.trim().length > 200) return 'Subject cannot exceed 200 characters';
+      case 'website':
+        if (!value.trim()) return '';
+        if (value.length > 200) return 'Website URL cannot exceed 200 characters';
         return '';
       
-      case 'message':
-        if (!value.trim()) return 'Message is required';
-        if (value.trim().length < 10) return 'Message must be at least 10 characters';
-        if (value.trim().length > 2000) return 'Message cannot exceed 2000 characters';
+      case 'projectGoals':
+        if (!value.trim()) return 'Project goals are required';
+        if (value.trim().length < 10) return 'Project goals must be at least 10 characters';
+        if (value.trim().length > 2000) return 'Project goals cannot exceed 2000 characters';
         return '';
       
       default:
@@ -94,20 +93,6 @@ const ContactSection = () => {
     }
   };
 
-  const handleInputBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
-    
-    setTouched(prev => ({ ...prev, [name]: true }));
-    
-    const error = validateField(name, value);
-    if (error) {
-      setErrors(prev => ({ ...prev, [name]: error }));
-      showError('Validation Error', error);
-    } else {
-      setErrors(prev => ({ ...prev, [name]: '' }));
-    }
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -118,24 +103,42 @@ const ContactSection = () => {
     });
     setTouched(allTouched);
     
-    // Validate form
-    // if (!validateForm()) {
-    //   showError('Form Validation Failed', 'Please fix the errors below before submitting.');
-    //   setIsSubmitting(false);
-    //   return;
-    // }
+    // Validate form only on submit
+    if (!validateForm()) {
+      showError('Form Validation Failed', 'Please fix the errors below before submitting.');
+      return;
+    }
     
     setIsSubmitting(true);
     
     try {
-      const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.sparknexora.com/api';
+      const API_BASE_URL = getApiBaseUrl();
+      const normalizedWebsite = formData.website.trim();
+      const normalizedGoals = formData.projectGoals.trim();
+      const subject = normalizedGoals.length > 150
+        ? `${normalizedGoals.slice(0, 147)}...`
+        : normalizedGoals;
+      const message = [
+        `Project Goals: ${normalizedGoals}`,
+        normalizedWebsite ? `Current Website: ${normalizedWebsite}` : 'Current Website: Not provided'
+      ].join('\n');
       
       const response = await fetch(`${API_BASE_URL}/contact`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          company: formData.company,
+          subject,
+          message,
+          service: normalizedGoals,
+          budget: 'Not provided',
+          timeline: 'Not provided'
+        }),
       });
 
       const result = await response.json();
@@ -148,11 +151,8 @@ const ContactSection = () => {
           email: '',
           phone: '',
           company: '',
-          subject: '',
-          message: '',
-          service: 'Other',
-          budget: 'Not sure',
-          timeline: 'Just exploring'
+          website: '',
+          projectGoals: ''
         });
         setErrors({});
         setTouched({});
@@ -221,17 +221,6 @@ const ContactSection = () => {
       action: 'Send Email',
       onClick: handleEmailClick
     }
-  ];
-
-  const services = [
-    'Social Media Marketing',
-    'Search Engine Optimization',
-    'Pay-Per-Click Advertising',
-    'Content Marketing',
-    'Email Marketing',
-    'Web Design & Development',
-    'Branding & Strategy',
-    'Custom Solution'
   ];
 
   return (
@@ -407,12 +396,11 @@ const ContactSection = () => {
                       name="name"
                       value={formData.name}
                       onChange={handleInputChange}
-                      onBlur={handleInputBlur}
                       required
-                      className={`peer w-full px-0 pt-6 pb-2 text-gray-900 bg-transparent border-0 border-b-2 appearance-none focus:outline-none focus:ring-0 transition-colors duration-300 ${
+                      className={`peer w-full px-0 pt-6 pb-2 text-slate-100 bg-transparent border-0 border-b-2 appearance-none focus:outline-none focus:ring-0 transition-colors duration-300 ${
                         errors.name && touched.name 
                           ? 'border-red-500 focus:border-red-500' 
-                          : 'border-gray-300 focus:border-primary-500'
+                          : 'border-slate-600 focus:border-primary-500'
                       }`}
                       placeholder=" "
                     />
@@ -421,10 +409,10 @@ const ContactSection = () => {
                       className={`absolute text-sm duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] left-0 peer-focus:left-0 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 ${
                         errors.name && touched.name 
                           ? 'text-red-500 peer-focus:text-red-500' 
-                          : 'text-gray-500 peer-focus:text-primary-500'
+                          : 'text-slate-300 peer-focus:text-primary-500'
                       }`}
                     >
-                      Full Name *
+                      Name *
                     </label>
                     {errors.name && touched.name && (
                       <p className="mt-1 text-sm text-red-600">{errors.name}</p>
@@ -447,12 +435,11 @@ const ContactSection = () => {
                       name="email"
                       value={formData.email}
                       onChange={handleInputChange}
-                      onBlur={handleInputBlur}
                       required
-                      className={`peer w-full px-0 pt-6 pb-2 text-gray-900 bg-transparent border-0 border-b-2 appearance-none focus:outline-none focus:ring-0 transition-colors duration-300 ${
+                      className={`peer w-full px-0 pt-6 pb-2 text-slate-100 bg-transparent border-0 border-b-2 appearance-none focus:outline-none focus:ring-0 transition-colors duration-300 ${
                         errors.email && touched.email 
                           ? 'border-red-500 focus:border-red-500' 
-                          : 'border-gray-300 focus:border-primary-500'
+                          : 'border-slate-600 focus:border-primary-500'
                       }`}
                       placeholder=" "
                     />
@@ -461,7 +448,7 @@ const ContactSection = () => {
                       className={`absolute text-sm duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] left-0 peer-focus:left-0 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 ${
                         errors.email && touched.email 
                           ? 'text-red-500 peer-focus:text-red-500' 
-                          : 'text-gray-500 peer-focus:text-primary-500'
+                          : 'text-slate-300 peer-focus:text-primary-500'
                       }`}
                     >
                       Email Address *
@@ -489,11 +476,10 @@ const ContactSection = () => {
                       name="phone"
                       value={formData.phone}
                       onChange={handleInputChange}
-                      onBlur={handleInputBlur}
-                      className={`peer w-full px-0 pt-6 pb-2 text-gray-900 bg-transparent border-0 border-b-2 appearance-none focus:outline-none focus:ring-0 transition-colors duration-300 ${
+                      className={`peer w-full px-0 pt-6 pb-2 text-slate-100 bg-transparent border-0 border-b-2 appearance-none focus:outline-none focus:ring-0 transition-colors duration-300 ${
                         errors.phone && touched.phone 
                           ? 'border-red-500 focus:border-red-500' 
-                          : 'border-gray-300 focus:border-primary-500'
+                          : 'border-slate-600 focus:border-primary-500'
                       }`}
                       placeholder=" "
                     />
@@ -502,10 +488,10 @@ const ContactSection = () => {
                       className={`absolute text-sm duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] left-0 peer-focus:left-0 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 ${
                         errors.phone && touched.phone 
                           ? 'text-red-500 peer-focus:text-red-500' 
-                          : 'text-gray-500 peer-focus:text-primary-500'
+                          : 'text-slate-300 peer-focus:text-primary-500'
                       }`}
                     >
-                      Phone Number
+                      Phone (WhatsApp Preferred) *
                     </label>
                     {errors.phone && touched.phone && (
                       <p className="mt-1 text-sm text-red-600">{errors.phone}</p>
@@ -528,11 +514,10 @@ const ContactSection = () => {
                       name="company"
                       value={formData.company}
                       onChange={handleInputChange}
-                      onBlur={handleInputBlur}
-                      className={`peer w-full px-0 pt-6 pb-2 text-gray-900 bg-transparent border-0 border-b-2 appearance-none focus:outline-none focus:ring-0 transition-colors duration-300 ${
+                      className={`peer w-full px-0 pt-6 pb-2 text-slate-100 bg-transparent border-0 border-b-2 appearance-none focus:outline-none focus:ring-0 transition-colors duration-300 ${
                         errors.company && touched.company 
                           ? 'border-red-500 focus:border-red-500' 
-                          : 'border-gray-300 focus:border-primary-500'
+                          : 'border-slate-600 focus:border-primary-500'
                       }`}
                       placeholder=" "
                     />
@@ -541,10 +526,10 @@ const ContactSection = () => {
                       className={`absolute text-sm duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] left-0 peer-focus:left-0 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 ${
                         errors.company && touched.company 
                           ? 'text-red-500 peer-focus:text-red-500' 
-                          : 'text-gray-500 peer-focus:text-primary-500'
+                          : 'text-slate-300 peer-focus:text-primary-500'
                       }`}
                     >
-                      Company Name
+                      Business Name *
                     </label>
                     {errors.company && touched.company && (
                       <p className="mt-1 text-sm text-red-600">{errors.company}</p>
@@ -562,63 +547,31 @@ const ContactSection = () => {
                   whileHover={{ y: -2 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <div className="relative">
-                    <select
-                      id="service"
-                      name="service"
-                      value={formData.service}
-                      onChange={handleInputChange}
-                      className="peer w-full px-0 pt-6 pb-2 pr-8 text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-primary-500 transition-colors duration-300 cursor-pointer"
-                    >
-                      <option value="" disabled> </option>
-                      {services.map((service, index) => (
-                        <option key={index} value={service} className="py-2 px-4 text-gray-900 bg-white hover:bg-primary-50">
-                          {service}
-                        </option>
-                      ))}
-                    </select>
-                    <label 
-                      htmlFor="service" 
-                      className={`absolute text-sm duration-300 transform origin-[0] left-0 z-10 transition-all duration-300 ${
-                        formData.service 
-                          ? '-translate-y-4 scale-75 text-primary-500' 
-                          : 'top-4 scale-100 translate-y-0 text-gray-500 peer-focus:-translate-y-4 peer-focus:scale-75 peer-focus:text-primary-500'
-                      }`}
-                    >
-                      Service Interested In
-                    </label>
-                    <div className="absolute inset-y-0 right-0 flex items-center pr-0 pointer-events-none">
-                      <motion.svg 
-                        className="w-5 h-5 text-gray-400 group-focus-within:text-primary-500 transition-colors duration-300" 
-                        fill="none" 
-                        stroke="currentColor" 
-                        viewBox="0 0 24 24"
-                        animate={{ rotate: formData.service ? 180 : 0 }}
-                        transition={{ duration: 0.3 }}
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                      </motion.svg>
-                    </div>
-                    
-                    {/* Custom Dropdown Overlay for Better Styling */}
-                    <div className="absolute inset-0 pointer-events-none">
-                      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-primary-500 to-transparent opacity-0 group-focus-within:opacity-100 transition-opacity duration-300"></div>
-                    </div>
-                  </div>
-                  
-                  {/* Service Preview Card */}
-                  {formData.service && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      className="mt-3 p-3 bg-gradient-to-r from-primary-50 to-secondary-50 rounded-lg border border-primary-200"
-                    >
-                      <div className="flex items-center space-x-2">
-                        <div className="w-2 h-2 bg-primary-500 rounded-full"></div>
-                        <span className="text-sm font-medium text-gray-700">Selected: {formData.service}</span>
-                      </div>
-                    </motion.div>
+                  <input
+                    type="url"
+                    id="website"
+                    name="website"
+                    value={formData.website}
+                    onChange={handleInputChange}
+                    className={`peer w-full px-0 pt-6 pb-2 text-slate-100 bg-transparent border-0 border-b-2 appearance-none focus:outline-none focus:ring-0 transition-colors duration-300 ${
+                      errors.website && touched.website 
+                        ? 'border-red-500 focus:border-red-500' 
+                        : 'border-slate-600 focus:border-primary-500'
+                    }`}
+                    placeholder=" "
+                  />
+                  <label 
+                    htmlFor="website" 
+                    className={`absolute text-sm duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] left-0 peer-focus:left-0 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 ${
+                      errors.website && touched.website 
+                        ? 'text-red-500 peer-focus:text-red-500' 
+                        : 'text-slate-300 peer-focus:text-primary-500'
+                    }`}
+                  >
+                    Current Website (If any)
+                  </label>
+                  {errors.website && touched.website && (
+                    <p className="mt-1 text-sm text-red-600">{errors.website}</p>
                   )}
                 </motion.div>
 
@@ -628,32 +581,31 @@ const ContactSection = () => {
                   transition={{ duration: 0.3 }}
                 >
                   <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
+                    id="projectGoals"
+                    name="projectGoals"
+                    value={formData.projectGoals}
                     onChange={handleInputChange}
-                    onBlur={handleInputBlur}
                     required
                     rows={4}
-                    className={`peer w-full px-0 pt-6 pb-2 text-gray-900 bg-transparent border-0 border-b-2 appearance-none focus:outline-none focus:ring-0 transition-colors duration-300 resize-none ${
-                      errors.message && touched.message 
+                    className={`peer w-full px-0 pt-6 pb-2 text-slate-100 bg-transparent border-0 border-b-2 appearance-none focus:outline-none focus:ring-0 transition-colors duration-300 resize-none ${
+                      errors.projectGoals && touched.projectGoals 
                         ? 'border-red-500 focus:border-red-500' 
-                        : 'border-gray-300 focus:border-primary-500'
+                        : 'border-slate-600 focus:border-primary-500'
                     }`}
                     placeholder=" "
                   />
                   <label 
-                    htmlFor="message" 
+                    htmlFor="projectGoals" 
                     className={`absolute text-sm duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] left-0 peer-focus:left-0 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 ${
-                      errors.message && touched.message 
+                      errors.projectGoals && touched.projectGoals 
                         ? 'text-red-500 peer-focus:text-red-500' 
-                        : 'text-gray-500 peer-focus:text-primary-500'
+                        : 'text-slate-300 peer-focus:text-primary-500'
                     }`}
                   >
-                    Tell us about your project *
+                    Project Goals (e.g., E-commerce, Corporate, Custom Web App) *
                   </label>
-                  {errors.message && touched.message && (
-                    <p className="mt-1 text-sm text-red-600">{errors.message}</p>
+                  {errors.projectGoals && touched.projectGoals && (
+                    <p className="mt-1 text-sm text-red-600">{errors.projectGoals}</p>
                   )}
                   <div className="absolute top-4 right-0">
                     <svg className="w-5 h-5 text-gray-400 group-focus-within:text-primary-500 transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -689,7 +641,7 @@ const ContactSection = () => {
                       </>
                     ) : (
                       <>
-                        <span>Send Message</span>
+                        <span>Submit Your Vision</span>
                         
                       </>
                     )}

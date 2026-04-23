@@ -46,8 +46,8 @@ const AnalyticsChart = ({ stats }: AnalyticsChartProps) => {
     return colors[index % colors.length];
   };
 
-  const maxPriorityCount = Math.max(...stats.priorityStats.map(p => p.count));
-  const maxServiceCount = Math.max(...stats.serviceStats.map(s => s.count));
+  const maxPriorityCount = Math.max(...stats.priorityStats.map((p) => p.count), 1);
+  const maxServiceCount = Math.max(...stats.serviceStats.map((s) => s.count), 1);
 
   return (
     <motion.div
@@ -135,7 +135,7 @@ const AnalyticsChart = ({ stats }: AnalyticsChartProps) => {
           <h4 className="text-sm font-medium text-gray-700 mb-3">Recent Activity</h4>
           <div className="flex items-end space-x-1 h-16">
             {stats.dailyStats.slice(-7).map((day, index) => {
-              const maxCount = Math.max(...stats.dailyStats.map(d => d.count));
+              const maxCount = Math.max(...stats.dailyStats.map((d) => d.count), 1);
               const height = (day.count / maxCount) * 100;
               
               return (

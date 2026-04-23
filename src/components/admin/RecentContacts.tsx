@@ -3,14 +3,14 @@
 import { motion } from 'framer-motion';
 
 interface Contact {
-  _id: string;
+  id: string;
   name: string;
   email: string;
-  subject: string;
+  subject?: string;
   status: 'new' | 'read' | 'replied' | 'closed';
-  priority: 'low' | 'medium' | 'high' | 'urgent';
+  priority?: 'low' | 'medium' | 'high' | 'urgent';
   createdAt: string;
-  service: string;
+  service?: string;
 }
 
 interface RecentContactsProps {
@@ -71,7 +71,7 @@ const RecentContacts = ({ contacts }: RecentContactsProps) => {
           <div className="space-y-4">
             {contacts.map((contact, index) => (
               <motion.div
-                key={contact._id}
+                key={contact.id}
                 className="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition-colors"
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -90,18 +90,20 @@ const RecentContacts = ({ contacts }: RecentContactsProps) => {
                     <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${getStatusColor(contact.status)}`}>
                       {contact.status}
                     </span>
-                    <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${getPriorityColor(contact.priority)}`}>
-                      {contact.priority}
-                    </span>
+                    {contact.priority && (
+                      <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${getPriorityColor(contact.priority)}`}>
+                        {contact.priority}
+                      </span>
+                    )}
                   </div>
                 </div>
                 
                 <p className="text-sm text-gray-700 mb-2 line-clamp-2">
-                  {contact.subject}
+                  {contact.subject || 'No subject'}
                 </p>
                 
                 <div className="flex items-center justify-between text-xs text-gray-500">
-                  <span>{contact.service}</span>
+                  <span>{contact.service || 'General'}</span>
                   <span>{formatTimeAgo(contact.createdAt)}</span>
                 </div>
               </motion.div>
